@@ -8,9 +8,8 @@
       </div>
     </div>
 
-    <br>
     @if (topAnimeData) {
-    <h1 class="chapter-header" style="margin-top: 50px">Popular Anime </h1>
+    <h1 class="chapter-header ">Popular Anime</h1>
       <div class="anime-grid" #popular
         (click)="onGridClick($event)">
         @for (data of topAnimeData; track $index) {
@@ -25,7 +24,7 @@
 
 
     @if (topMangaData) {
-    <h1 class="chapter-header">Popular Manga</h1>
+    <h1 class="chapter-header ">Popular Manga</h1>
       <div class="anime-grid" #manga
         (click)="onGridClick($event)">
 
