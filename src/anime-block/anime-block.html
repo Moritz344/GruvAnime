@@ -3,10 +3,10 @@
       <div class="anime-card" >
         <div class="anime-items">
             <a [routerLink]="isAnime ? '/anime/' + data.mal_id : '/manga/' + data.mal_id"  >
-              <img *ngIf="data.images" draggable="false" class="anime-img" [src]="data.images.jpg.image_url">
+              <img *ngIf="data.images" draggable="false" loading="lazy" decoding="async" class="anime-img" [src]="data.images.jpg.image_url" [alt]="title">
             </a>
               <div class="anime-title">
-                 <span style="display: flex;justify-content: center;text-align: center; margin: 5px;">{{ title }}</span>
+                 <span class="anime-title-text">{{ title }}</span>
               </div>
         </div>
     </div>
