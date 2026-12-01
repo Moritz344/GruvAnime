@@ -1,9 +1,10 @@
 {
   "name": "gruvanime",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "main": "main.js",
   "scripts": {
     "ng": "ng",
+    "release": "standard-version",
     "start": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && npm run electron-dev\"",
     "electron-dev": "cross-env ELECTRON_DEV=true electron .",
     "build": "ng build",
@@ -45,6 +46,7 @@
     "is-electron": "^2.2.2",
     "ngx-device-detector": "^11.0.0",
     "rxjs": "~7.8.0",
+    "standard-version": "^9.5.0",
     "tslib": "^2.3.0",
     "wait-on": "^9.0.5"
   },
@@ -58,5 +60,14 @@
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true,
+    "esbuild@0.26.0": true,
+    "esbuild@0.25.12": true,
+    "lmdb@3.4.3": true,
+    "msgpackr-extract@3.0.3": true,
+    "@parcel/watcher@2.5.1": true,
+    "electron@41.2.0": true
   }
 }
