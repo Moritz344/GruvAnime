@@ -59,14 +59,6 @@
   }
 }
 
-.row-1-mobile {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  width: 500px;
-  margin-top: 300px;
-  margin-bottom: 10px;
-}
 
 .info {
   position: absolute;
@@ -91,37 +83,57 @@
 }
 
 .info-mobile {
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  width: 500px;
-  height: 400px;
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  height: auto;
   margin: 20px auto;
   max-width: 90%;
 }
 
 .title-container-mobile {
-  position: absolute;
-  top: 250px;
-  right: 400px;
-  display: inline-flex;
+  display: flex;
   width: auto;
   flex-direction: column;
+  text-align: center;
+  margin-top: -60px;
+}
+
+.row-1-mobile {
+  display: flex;
+  width: auto;
+  height: auto;
+  margin-top: 20px;
+  gap: 5px;
+}
+
+.genre-container-mobile{
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  white-space: nowrap;
+  gap: 10px;
+  margin-top: 10px;
+  margin-left: 0px;
 }
 
 .desc-container-mobile {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  line-height: 1.5;
+  line-height: 1.3;
   padding: 20px;
-  border: 1px solid var(--gray6);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray7);
   border-radius: 10px;
+  height: 200px;
+  overflow-y: scroll;
+  text-align: justify;
 }
 
 
 .desc-title-mobile {
-  margin-top: 200px;
+  margin-top: 40px;
   display: flex;
   margin-bottom: 10px;
   justify-content: center;
@@ -281,6 +293,7 @@ h2 {
   font-size: 18px;
   padding: 9px;
   width: auto;
+  height: auto;
   border-radius: 10px;
 }
 
@@ -328,20 +341,13 @@ h2 {
   padding: 5px;
   background-color: var(--gray8);
   font-size: 18px;
+  justify-content: center;
   padding: 9px;
   width: auto;
   height: auto;
   border-radius: 10px;
 }
 
-.genre-container-mobile{
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  white-space: nowrap;
-  gap: 10px;
-  margin-top: 10px;
-  margin-left: 0px;
-}
 
 .genre-container {
   display: grid;
@@ -367,6 +373,7 @@ h2 {
 
 @media (max-width: 768px) {
   .anime-card img {
+    order: -1;
     width: 200px;
     height: 300px;
     margin-top: 10px;
@@ -636,7 +643,10 @@ a {
 
 .info-table-mobile{
   padding: 10px;
-  width: 390px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray7);
+  border-radius: 10px;
+  width: 400px;
   margin-top: 10px;
 }
 
@@ -644,15 +654,27 @@ a {
   display: grid;
 }
 
-.info-table-mobile{
-  align-items: center;
-}
 
 .info-table {
   padding: 10px;
-  width: 390px;
+  border-radius: 10px;
   margin-top: 10px;
+  width: 390px;
 }
+
+.stat-table-mobile {
+  width: 400px;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: var(--gray8);
+  border-radius: 10px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--gray7);
+}
+
+.stat-table-mobile span{
+}
+
 .stat-table {
   padding: 10px;
   width: 390px;
