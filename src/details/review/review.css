@@ -9,12 +9,18 @@
 }
 
 .container-mobile {
+  background-color: var(--gray8);
+  padding: 5px;
+  border-radius: 10px;
   width: 400px;
+  max-height: 300px;
+  overflow-y: scroll;
   position: relative;
 }
 
-.container-mobile p {
-  margin: 0;
+.container-mobile img {
+  float: left;
+  margin-right: 5px;
 }
 
 .container img {
@@ -26,16 +32,6 @@ p {
   text-align: justify;
   margin-bottom: 0;
   line-height: 31px;
-}
-
-.read-more {
-  border: none;
-  border-radius: 5px;
-  padding: 5px;
-  font-size: 15px;
-  color: white;
-  background-color: var(--aqua);
-  transition: 0.3s ease;
   margin-top: 0px;
 }
 
@@ -44,7 +40,3 @@ a {
   color: var(--aqua);
 }
 
-.read-more:hover {
-  transform: scale(1.02);
-  background-color: var(--aqua-bright);
-}
