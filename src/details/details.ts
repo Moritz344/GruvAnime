@@ -1,12 +1,12 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Request } from '../services/request';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params,Router } from '@angular/router';
 import { Topbar } from '../topbar/topbar';
 import { Review } from './review/review';
 import { CommonModule } from '@angular/common';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { AnimeBlock } from '../anime-block/anime-block';
-import { switchMap, forkJoin, of, delay, tap } from 'rxjs';
+import { switchMap,  of, delay, tap } from 'rxjs';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -41,9 +41,17 @@ export class Details implements OnInit {
 
   private routeSub: Subscription | null = null;
 
-  constructor(private api: Request, private route: ActivatedRoute, private cdr: ChangeDetectorRef,
-    private device: DeviceDetectorService) {
-    this.isMobile = this.device.isMobile();
+  constructor(private api: Request,
+              private route: ActivatedRoute,
+              private cdr: ChangeDetectorRef,
+              private device: DeviceDetectorService,
+              private router: Router) {
+  }
+
+  onOpenGenre(genre: { mal_id: number,name: string,type: string,url: string}) {
+     this.router.navigate(['/search/' + genre.type,], {
+      queryParams: { genres: genre.mal_id, page: 1 },
+    });
   }
 
   initAnimeRelations() {
@@ -124,6 +132,7 @@ export class Details implements OnInit {
       this.path = urlSegments[0].path;
       this.id = params['id'];
       this.initData();
+      this.isMobile = this.device.isMobile();
     });
   }
 
