@@ -158,6 +158,12 @@ h2 {
   background-color: var(--gray8);
 }
 
+.genre:hover {
+  background-color: var(--gray7);
+  cursor: pointer;
+  user-select: none;
+}
+
 .genre {
   display: inline-flex;
   justify-content: center;

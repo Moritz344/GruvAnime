@@ -21,7 +21,7 @@
             </div>
             <div [ngClass]="{ 'genre-container': !isMobile, 'genre-container-mobile': isMobile }" *ngIf="data.genres.length > 1">
               @for (genre of data.genres; track $index) {
-                <span class="genre" >{{ genre.name }}</span>
+                <span class="genre" (click)="onOpenGenre(genre)" >{{ genre.name }}</span>
               }
           </div>
         </div>
