@@ -227,17 +227,7 @@
     width: 70%;
   }
   
-  .page-container {
-    top: 340px;
-    right: 15px;
-  }
   
-  .next-page-button-left button,
-  .next-page-button-right button {
-    top: 150px;
-    width: 35px;
-    height: 35px;
-  }
   
   .badge-container {
     grid-template-columns: repeat(2, 120px);
@@ -274,19 +264,6 @@
     font-size: 30px;
   }
   
-  .page-container {
-    top: 260px;
-    right: 10px;
-    width: 40px;
-    font-size: 0.8rem;
-  }
-  
-  .next-page-button-left button,
-  .next-page-button-right button {
-    top: 120px;
-    width: 30px;
-    height: 30px;
-  }
   
   .badge-container {
     grid-template-columns: 1fr;
@@ -332,18 +309,6 @@
   }
 
   
-  .page-container {
-    top: 470px;
-    width: 35px;
-    font-size: 0.7rem;
-  }
-  
-  .next-page-button-left button,
-  .next-page-button-right button {
-    top: 100px;
-    width: 25px;
-    height: 25px;
-  }
   
   .details-container button {
     width: 80px;
@@ -476,32 +441,15 @@
     font-size: 0.68rem;
   }
 
-  .page-container {
-    top: 10px;
-    right: 25px;
-    z-index: 3;
-    width: auto;
-    padding: 3px 6px;
-    font-size: 0.72rem;
-  }
-
   .next-page-button-left button,
   .next-page-button-right button {
-    top: 20%;
-    z-index: 3;
-    width: 30px;
-    height: 30px;
-    transform: translateY(-50%);
-    opacity: 0.75;
+    display: none;
   }
 
-  .next-page-button-left button {
-    left: 8px;
+  .page-container {
+    display: none;
   }
 
-  .next-page-button-right button {
-    right: 25px;
-  }
 }
 
 @media (max-width: 400px) {
@@ -511,7 +459,8 @@
 
   .next-page-button-left button,
   .next-page-button-right button {
-    width: 26px;
-    height: 26px;
+    display: none;
+    visibility: hidden;
+    background-color: red;
   }
 }
