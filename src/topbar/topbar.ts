@@ -21,13 +21,14 @@ export class Topbar implements OnInit {
   public onAnimeHover: boolean = false;
   public onMangaHover: boolean = false;
   public isMobile: boolean = false;
-  public showMobileMenu: boolean = false;
   public showSettingsMenu: boolean = false;
   public isLoggedIn: boolean = false;
 
   public animeActive: boolean = false;
   public mangaActive = signal(false);
   public calendarActive: boolean = false;
+
+  public showMobileTopbarOptions = signal<boolean>(false);
 
   onAnime() {
     this.onMangaHover = false;
@@ -48,10 +49,12 @@ export class Topbar implements OnInit {
   }
 
   onCalendar() {
+    this.showMobileTopbarOptions.set(false);
     this.router.navigate(['/calendar']);
   }
 
   onAnimeOption(option: string) {
+    this.showMobileTopbarOptions.set(false);
     this.onAnimeHover = false;
     if (option == 'trending') {
       this.router.navigate(['/anime/trending']);
@@ -62,6 +65,7 @@ export class Topbar implements OnInit {
     }
   }
   onMangaOption(option: string) {
+    this.showMobileTopbarOptions.set(false);
     this.onMangaHover = false;
     if (option == 'upcoming') {
       this.router.navigate(['/manga/upcoming']);
@@ -77,9 +81,6 @@ export class Topbar implements OnInit {
     this.onAnimeHover = false;
   }
 
-  onShowMobileMenu() {
-    this.showMobileMenu = !this.showMobileMenu;
-  }
 
   constructor(
     private router: Router,

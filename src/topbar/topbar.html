@@ -29,12 +29,6 @@
     <div class="container-items-mobile">
         <div class="menu-container">
           <a class="mobile-home-header" [routerLink]="['']">GruvAnime</a>
-          <div class="options">
-            <a (click)="onAnimeOption('trending')">Anime</a>
-            <a (click)="onMangaOption('trending')">Manga</a>
-            <a (click)="onSearch()">Search</a>
-            <a (click)="onCalendar()">Calendar</a>
-          </div>
         </div>
     </div>
   }
@@ -51,3 +45,18 @@
 
 
 </div>
+
+@if (isMobile) {
+  <button (click)="showMobileTopbarOptions.set(!showMobileTopbarOptions())" class="mobile-menu-button" aria-label="Toggle menu">
+    <img class="white-img" src="menu.svg">
+  </button>
+}
+
+@if (isMobile && showMobileTopbarOptions()) {
+  <div class="mobile-options">
+    <a (click)="onAnimeOption('trending')">Anime</a>
+    <a (click)="onMangaOption('trending')">Manga</a>
+    <a (click)="onSearch()">Search</a>
+    <a (click)="onCalendar()">Calendar</a>
+  </div>
+}
