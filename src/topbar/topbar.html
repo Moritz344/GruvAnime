@@ -6,7 +6,7 @@
   @if (!isMobile) {
     <div class="container-items" >
       <div class="anime-wrapper" (click)="onAnime()">
-        <a ><button  (mouseenter)="onAnime()" class="btn"><img src="movie.svg"><span [class.active]="animeActive == true">Anime</span></button></a>
+        <a><button (mouseenter)="onAnime()" class="btn"><img src="movie.svg"><span [class.active]="animeActive == true">Anime</span></button></a>
         @if (onAnimeHover) {
           <div class="anime-hover-container">
             <span (click)="onAnimeOption('trending')">Trending</span>
@@ -53,7 +53,7 @@
 }
 
 @if (isMobile && showMobileTopbarOptions()) {
-  <div class="mobile-options">
+  <div (click)="showMobileTopbarOptions.set(false)" class="mobile-options">
     <a (click)="onAnimeOption('trending')">Anime</a>
     <a (click)="onMangaOption('trending')">Manga</a>
     <a (click)="onSearch()">Search</a>
