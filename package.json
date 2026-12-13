@@ -1,6 +1,6 @@
 {
   "name": "gruvanime",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "main.js",
   "scripts": {
     "ng": "ng",
@@ -12,8 +12,15 @@
     "electron-prod": "ng build && electron ."
   },
   "build": {
-    "directories": { "output": "release" },
-    "files": ["dist/**", "main.js", "preload.js", "package.json"]
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ]
   },
   "prettier": {
     "printWidth": 100,
@@ -29,8 +36,7 @@
   },
   "private": true,
   "packageManager": "npm@11.7.0",
-  "dependencies": {
-  },
+  "dependencies": {},
   "devDependencies": {
     "@angular/build": "^21.0.2",
     "@angular/cli": "^21.0.2",

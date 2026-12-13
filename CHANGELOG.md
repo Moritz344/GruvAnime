@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.2](https://github.com/Moritz344/GruvAnime/compare/v0.0.1...v0.0.2) (2026-12-13)
+
+
+### Features
+
+* clicking on a genre element opens a search with that genre ([6950dd6](https://github.com/Moritz344/GruvAnime/commit/6950dd68bd15fc834e5e21a95af75cf5f48736b7))
+
+
+### Bug Fixes
+
+* stop on error and clear dist folde ([c005cf4](https://github.com/Moritz344/GruvAnime/commit/c005cf418e224ab7bbc8d49cd500522297127933))
+
 ### 0.0.1 (2026-12-01)
 
 
