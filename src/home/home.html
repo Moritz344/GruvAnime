@@ -17,8 +17,8 @@
         }
         </div>
       <div class="scroll-buttons">
-        <button (click)="scroll('left',popular)"><img class="left" src="arrow.svg"></button>
-        <button (click)="scroll('right',popular)"><img class="right" src="arrow.svg"></button>
+        <button (click)="scroll('left',popular)" aria-label="Scroll popular anime left"><img class="left" src="arrow.svg" alt=""></button>
+        <button (click)="scroll('right',popular)" aria-label="Scroll popular anime right"><img class="right" src="arrow.svg" alt=""></button>
       </div>
     }
 
@@ -33,8 +33,8 @@
         }
         </div>
       <div class="scroll-buttons">
-        <button (click)="scroll('left',manga)"><img class="left" src="arrow.svg"></button>
-        <button (click)="scroll('right',manga)"><img class="right" src="arrow.svg"></button>
+        <button (click)="scroll('left',manga)" aria-label="Scroll popular manga left"><img class="left" src="arrow.svg" alt=""></button>
+        <button (click)="scroll('right',manga)" aria-label="Scroll popular manga right"><img class="right" src="arrow.svg" alt=""></button>
       </div>
     }
 
@@ -49,8 +49,8 @@
       }
     </div>
       <div class="scroll-buttons">
-        <button (click)="scroll('left',rec)"><img class="left" src="arrow.svg"></button>
-        <button (click)="scroll('right',rec)"><img class="right" src="arrow.svg"></button>
+        <button (click)="scroll('left',rec)" aria-label="Scroll anime recommendations left"><img class="left" src="arrow.svg" alt=""></button>
+        <button (click)="scroll('right',rec)" aria-label="Scroll anime recommendations right"><img class="right" src="arrow.svg" alt=""></button>
       </div>
     }
     @if (loadingAnimeRec) {
@@ -68,8 +68,8 @@
       }
     </div>
       <div class="scroll-buttons">
-        <button (click)="scroll('left',rec_manga)"><img class="left" src="arrow.svg"></button>
-        <button (click)="scroll('right',rec_manga)"><img class="right" src="arrow.svg"></button>
+        <button (click)="scroll('left',rec_manga)" aria-label="Scroll manga recommendations left"><img class="left" src="arrow.svg" alt=""></button>
+        <button (click)="scroll('right',rec_manga)" aria-label="Scroll manga recommendations right"><img class="right" src="arrow.svg" alt=""></button>
       </div>
     }
     @if (loadingMangaRec) {

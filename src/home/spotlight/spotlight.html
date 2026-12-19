@@ -18,17 +18,17 @@
       </div>
   </div>
   <div class="thumbnail-container">
-    <img width="500px" height="500px" [src]="data.images.jpg.large_image_url">
+    <img width="500px" height="500px" [src]="data.images.jpg.large_image_url" [alt]="data.title_english || data.title">
   </div>
   <div class="page-container">
     {{ pageData.page }}/{{ pageData.limit }}
   </div>
 
   <div class="next-page-button-right" >
-    <button (click)="onNextPage()"><img width="20" height="18" style="transform: rotate(180deg)" src="arrow.svg"></button>
+    <button (click)="onNextPage()" aria-label="Next spotlight item"><img width="20" height="18" style="transform: rotate(180deg)" src="arrow.svg" alt=""></button>
   </div>
   <div class="next-page-button-left">
-    <button (click)="onPrevPage()"><img width="20" height="18" src="arrow.svg"></button>
+    <button (click)="onPrevPage()" aria-label="Previous spotlight item"><img width="20" height="18" src="arrow.svg" alt=""></button>
   </div>
 
   <div class="coming-soon-badge">

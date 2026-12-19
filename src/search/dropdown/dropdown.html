@@ -4,17 +4,17 @@
           <div class="layout">
             <span (click)="onExpand()">{{ header }}: {{ selected[0] }} @if (selected.length > 0) { <span>+{{ selected.length }}</span> } </span> <br>
             @if (selected.length > 0) {
-            <button (click)="onReset('selected')" class="reset"><img src="reset.svg"></button>
+            <button (click)="onReset('selected')" class="reset" aria-label="Reset {{ header }}"><img src="reset.svg" alt=""></button>
             }
-            <button class="arrow" (click)="onExpand()"><img src="arrow.svg"></button>
+            <button class="arrow" (click)="onExpand()" aria-label="Toggle {{ header }} options"><img src="arrow.svg" alt=""></button>
           </div>
       }@else {
         <div class="layout">
           <span (click)="onExpand()">{{ header }}: {{ selectedNormal }}</span> 
           @if (selectedNormal && selectedNormal != default && header != 'Types') {
-          <button (click)="onReset('normal')" class="reset"><img src="reset.svg"></button>
+          <button (click)="onReset('normal')" class="reset" aria-label="Reset {{ header }}"><img src="reset.svg" alt=""></button>
           }
-          <button class="arrow" (click)="onExpand()"><img src="arrow.svg"></button>
+          <button class="arrow" (click)="onExpand()" aria-label="Toggle {{ header }} options"><img src="arrow.svg" alt=""></button>
         </div>
       }
   </div>

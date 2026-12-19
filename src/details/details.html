@@ -33,7 +33,7 @@
             </div>
           }
         </div>
-        <img draggable="false" [src]="data.images.jpg.large_image_url">
+        <img draggable="false" [src]="data.images.jpg.large_image_url" [alt]="data.title_english || data.title">
       </div>
     </div>
       @if (data.synopsis) {
@@ -90,19 +90,19 @@
         <table [ngClass]="{ 'stat-table': !isMobile, 'stat-table-mobile': isMobile }">
           @if (data.score) {
           <tr>
-            <td><img src="score.png" class="score-img" width="20" height="20" ><span>Score</span></td>
+            <td><img src="score.png" class="score-img" width="20" height="20" alt="" aria-hidden="true"><span>Score</span></td>
             <td><span style="float: right">{{ data.score }}</span></td>
           </tr>
           }
           @if (data.popularity) {
           <tr>
-            <td><img src="arrow_up.svg" class="pop-img" width="30" height="30"><span>Popularity</span></td>
+            <td><img src="arrow_up.svg" class="pop-img" width="30" height="30" alt="" aria-hidden="true"><span>Popularity</span></td>
             <td><span style="float: right" >{{ data.popularity  }}</span></td>
           </tr>
           }
           @if (data.members) {
           <tr>
-            <td><img src="user.svg" class="members-img" width="30" height="30" ><span>Members</span></td>
+            <td><img src="user.svg" class="members-img" width="30" height="30" alt="" aria-hidden="true"><span>Members</span></td>
             <td><span style="float: right">{{ data.members }}</span></td>
           </tr>
           }
@@ -117,7 +117,7 @@
           @for (char of animeCharDataLimited; track $index) {
             @if (char.role == 'Main') {
             <div class="char">
-             <img width="220" height="360" [src]="char.character.images.jpg.image_url">
+             <img width="220" height="360" [src]="char.character.images.jpg.image_url" [alt]="char.character.name">
              <div class="char-info">
               <span><a [href]="char.character.url" target="_blank">{{ char.character.name }}</a></span>
               <span>{{ char.role }}</span>

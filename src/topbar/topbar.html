@@ -8,7 +8,7 @@
   @if (!isMobile) {
     <div class="container-items" >
       <div class="anime-wrapper" (click)="onAnime()">
-        <a><button (mouseenter)="onAnime()" class="btn"><img src="movie.svg"><span [class.active]="animeActive == true">Anime</span></button></a>
+        <a><button (mouseenter)="onAnime()" class="btn"><img src="movie.svg" alt="" aria-hidden="true"><span [class.active]="animeActive == true">Anime</span></button></a>
         @if (onAnimeHover) {
           <div class="anime-hover-container">
             <span (click)="onAnimeOption('trending')">Trending</span>
@@ -23,8 +23,8 @@
           </div>
         }
       </div>
-      <a ><button (mouseenter)="onManga()" class="btn"><img src="manga.svg"><span [class.active]="mangaActive()">Manga</span></button></a>
-      <a ><button (click)="onCalendar()" (mouseenter)="onLeaveHoverElement()" class="btn"><img src="calendar.svg"><span [class.active]="calendarActive == true">Calendar</span></button></a>
+      <a ><button (mouseenter)="onManga()" class="btn"><img src="manga.svg" alt="" aria-hidden="true"><span [class.active]="mangaActive()">Manga</span></button></a>
+      <a ><button (click)="onCalendar()" (mouseenter)="onLeaveHoverElement()" class="btn"><img src="calendar.svg" alt="" aria-hidden="true"><span [class.active]="calendarActive == true">Calendar</span></button></a>
     </div>
 
   }@else{
@@ -38,11 +38,11 @@
 
   @if (!isMobile) {
   <div class="search-container">
-    <input class="search-input" [(ngModel)]="searchValue" spellcheck="false" (keydown.code.enter)="onSearch()"><button (click)="onSearch()"><img src="search.svg"></button>
+    <input class="search-input" [(ngModel)]="searchValue" spellcheck="false" (keydown.code.enter)="onSearch()"><button (click)="onSearch()" aria-label="Search"><img src="search.svg" alt=""></button>
   </div>
 
   <div class="github">
-    <img (click)="onOpenExternalLink('https://github.com/Moritz344/GruvAnime')" width="40" height="40" src="github-logo.png"> 
+    <img (click)="onOpenExternalLink('https://github.com/Moritz344/GruvAnime')" width="40" height="40" src="github-logo.png" alt="GruvAnime GitHub repository"> 
   </div>
   }
 
@@ -52,7 +52,7 @@
 
 @if (isMobile) {
   <button (click)="showMobileTopbarOptions.set(!showMobileTopbarOptions())" class="mobile-menu-button" aria-label="Toggle menu">
-    <img class="white-img" src="menu.svg">
+    <img class="white-img" src="menu.svg" alt="" aria-hidden="true">
   </button>
 }
 
