@@ -12,6 +12,9 @@
   border: 1px solid rgba(80, 73, 69, 0.3);
   transition: opacity 0.2s ease-in-out;
   animation: 0.5s fadeIn;
+
+  display: flex;
+  overflow: hidden;
 }
 
 
@@ -40,7 +43,7 @@
 }
 
 .thumbnail-container{
-  float: right;
+  margin-left: auto;
 }
 .thumbnail-container img{
   object-fit: cover;
