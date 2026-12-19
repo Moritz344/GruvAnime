@@ -1,3 +1,2 @@
-Example:
 User-agent: *
 Allow: /
