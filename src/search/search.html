@@ -70,7 +70,9 @@
         </div>
       <div class="pagination-container">
         <button (click)="onPreviousPage()">Previous</button>
-        <button *ngIf="paginationData.has_next_page" (click)="onNextPage()">Next</button>
+        @if (paginationData.has_next_page) {
+        <button (click)="onNextPage()">Next</button>
+      }
       </div>
 
     }

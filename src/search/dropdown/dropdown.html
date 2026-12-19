@@ -2,14 +2,18 @@
   <div [ngClass]="{ 'header-container': !isMobile, 'header-container-mobile': isMobile }">
       @if (multipleSelectable) {
           <div class="layout">
-            <span (click)="onExpand()">{{ header }}: {{ selected[0] }} <span *ngIf="selected.length > 0">+{{ selected.length }}</span> </span> <br>
-            <button *ngIf="selected.length > 0" (click)="onReset('selected')" class="reset"><img src="reset.svg"></button>
+            <span (click)="onExpand()">{{ header }}: {{ selected[0] }} @if (selected.length > 0) { <span>+{{ selected.length }}</span> } </span> <br>
+            @if (selected.length > 0) {
+            <button (click)="onReset('selected')" class="reset"><img src="reset.svg"></button>
+            }
             <button class="arrow" (click)="onExpand()"><img src="arrow.svg"></button>
           </div>
       }@else {
         <div class="layout">
           <span (click)="onExpand()">{{ header }}: {{ selectedNormal }}</span> 
-          <button *ngIf="selectedNormal && selectedNormal != default && header != 'Types'" (click)="onReset('normal')" class="reset"><img src="reset.svg"></button>
+          @if (selectedNormal && selectedNormal != default && header != 'Types') {
+          <button (click)="onReset('normal')" class="reset"><img src="reset.svg"></button>
+          }
           <button class="arrow" (click)="onExpand()"><img src="arrow.svg"></button>
         </div>
       }

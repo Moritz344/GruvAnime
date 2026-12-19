@@ -9,89 +9,121 @@
             <h2 >{{ data.title_japanese }}</h2>
           </div>
           <div [ngClass]="{ 'row-1': !isMobile, 'row-1-mobile': isMobile }">
-            <span class="badge" *ngIf="data.year">
+            @if (data.year) {
+            <span class="badge">
               {{ data.year }}
             </span>
-            <span class="badge" *ngIf="data.status">
+            }
+            @if (data.status) {
+            <span class="badge">
               {{ data.status }}
             </span>
-            <span class="badge" *ngIf="data.episodes">
+            }
+            @if (data.episodes) {
+            <span class="badge">
               Episodes: {{ data.episodes }}
             </span>
+            }
             </div>
-            <div [ngClass]="{ 'genre-container': !isMobile, 'genre-container-mobile': isMobile }" *ngIf="data.genres.length > 1">
+            @if (data.genres.length > 1) {
+            <div [ngClass]="{ 'genre-container': !isMobile, 'genre-container-mobile': isMobile }">
               @for (genre of data.genres; track $index) {
                 <span class="genre" (click)="onOpenGenre(genre)" >{{ genre.name }}</span>
               }
-          </div>
+            </div>
+          }
         </div>
         <img draggable="false" [src]="data.images.jpg.large_image_url">
       </div>
     </div>
-      <h1 [ngClass]="{ 'desc-title': !isMobile, 'desc-title-mobile': isMobile }">Description</h1>
-      <div [ngClass]="{ 'desc-container': !isMobile, 'desc-container-mobile': isMobile }">
-        <p>{{ data.synopsis }}</p>
-      </div>
+      @if (data.synopsis) {
+        <h1 [ngClass]="{ 'desc-title': !isMobile, 'desc-title-mobile': isMobile }">Description</h1>
+        <div [ngClass]="{ 'desc-container': !isMobile, 'desc-container-mobile': isMobile }">
+          <p>{{ data.synopsis }}</p>
+        </div>
+      }
       <div [ngClass]="{ 'info-container': !isMobile, 'info-container-mobile': isMobile }">
         <h1 class="info-title">Information</h1>
         <table [ngClass]="{ 'info-table': !isMobile, 'info-table-mobile': isMobile }">
-          <tr *ngIf="data && data.type">
+          @if (data && data.type) {
+          <tr>
             <td><span>Type</span></td>
             <td><span style="float: right" >{{ data.type }}</span></td>
           </tr>
-          <tr *ngIf="data && data.episodes">
+          }
+          @if (data && data.episodes) {
+          <tr>
             <td><span>Episodes</span></td>
             <td><span style="float: right" >{{ data.episodes }}</span></td>
           </tr>
-          <tr *ngIf="data && data.status">
+          }
+          @if (data && data.status) {
+          <tr>
             <td><span>Status</span></td>
             <td><span style="float: right" >{{ data.status }}</span></td>
           </tr>
-          <tr *ngIf="data && data.season">
+          }
+          @if (data && data.season) {
+          <tr>
             <td><span>Season</span></td>
             <td><span style="float: right" >{{ data.season }}</span></td>
           </tr>
-          <tr *ngIf="data.studios && data.studios.length > 1">
+          }
+          @if (data.studios && data.studios.length > 1) {
+          <tr>
             <td><span>Studio</span></td>
             <td><span style="float: right" >{{ data.studios[0]["name"] }}</span></td>
           </tr>
-          <tr *ngIf="data.duration && data.duration != 'Unknown'">
+          }
+          @if (data.duration && data.duration != 'Unknown') {
+          <tr>
             <td><span>Duration</span></td>
             <td><span style="float: right" >{{ data.duration }}</span></td>
           </tr>
+          }
         </table>
       </div>
 
-      <div [ngClass]="{ 'stat-container': !isMobile, 'stat-container-mobile': isMobile }" *ngIf="data.score || data.popularity || data.members">
+      @if (data.score || data.popularity || data.members) {
+      <div [ngClass]="{ 'stat-container': !isMobile, 'stat-container-mobile': isMobile }">
         <h1 class="info-title">Statistics</h1>     
         <table [ngClass]="{ 'stat-table': !isMobile, 'stat-table-mobile': isMobile }">
-          <tr *ngIf="data.score">
+          @if (data.score) {
+          <tr>
             <td><img src="score.png" class="score-img" width="20" height="20" ><span>Score</span></td>
             <td><span style="float: right">{{ data.score }}</span></td>
           </tr>
-          <tr *ngIf="data.popularity">
+          }
+          @if (data.popularity) {
+          <tr>
             <td><img src="arrow_up.svg" class="pop-img" width="30" height="30"><span>Popularity</span></td>
             <td><span style="float: right" >{{ data.popularity  }}</span></td>
           </tr>
-          <tr *ngIf="data.members">
+          }
+          @if (data.members) {
+          <tr>
             <td><img src="user.svg" class="members-img" width="30" height="30" ><span>Members</span></td>
             <td><span style="float: right">{{ data.members }}</span></td>
           </tr>
+          }
         </table>
       </div>
+      }
 
 
       @if (animeCharData && animeCharData.length > 0) {
         <h1 [ngClass]="{ 'char-title': !isMobile,'char-title-mobile': isMobile}">Characters ({{ animeCharData.length }} in total) </h1>
         <div [ngClass]="{ 'char-container': !isMobile, 'char-container-mobile': isMobile }">
           @for (char of animeCharDataLimited; track $index) {
-            <div class="char" *ngIf="char.role == 'Main' ">
+            @if (char.role == 'Main') {
+            <div class="char">
              <img width="220" height="360" [src]="char.character.images.jpg.image_url">
              <div class="char-info">
               <span><a [href]="char.character.url" target="_blank">{{ char.character.name }}</a></span>
               <span>{{ char.role }}</span>
              </div>
             </div>
+            }
           }
         </div>
       }
@@ -106,12 +138,14 @@
         </div>
     }
       
-    <h1 [ngClass]="{'review-title': !isMobile,'review-title-mobile': isMobile}" *ngIf="reviewData && reviewData.length > 0">Reviews ({{ reviewData.length }}) </h1>
+    @if (reviewData && reviewData.length > 0) {
+    <h1 [ngClass]="{'review-title': !isMobile,'review-title-mobile': isMobile}">Reviews ({{ reviewData.length }}) </h1>
     <div [ngClass]="{ 'review-container': !isMobile, 'review-container-mobile': isMobile }">
       @for ( review of reviewData; track $index) {
         <app-review [data]="review" ></app-review>
       }
     </div>
+    }
     <br><br>
 </div>
 

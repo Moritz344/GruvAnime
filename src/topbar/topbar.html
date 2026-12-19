@@ -1,7 +1,9 @@
 <div (mouseenter)="onLeaveHoverElement()" class="screen"></div>
 <div class="container" (click)="onLeaveHoverElement()" (mouseenter)="onLeaveHoverElement()">
   <div class="home-container">
-    <a [routerLink]="['']"><button (mouseenter)="onLeaveHoverElement()" class="home-btn" *ngIf="!isMobile">GruvAnime</button></a>
+    @if (!isMobile) {
+    <a [routerLink]="['']"><button (mouseenter)="onLeaveHoverElement()" class="home-btn">GruvAnime</button></a>
+  }
   </div>
   @if (!isMobile) {
     <div class="container-items" >
@@ -34,13 +36,15 @@
   }
   
 
-  <div class="search-container" *ngIf="!isMobile">
+  @if (!isMobile) {
+  <div class="search-container">
     <input class="search-input" [(ngModel)]="searchValue" spellcheck="false" (keydown.code.enter)="onSearch()"><button (click)="onSearch()"><img src="search.svg"></button>
   </div>
 
-  <div class="github" *ngIf="!isMobile">
+  <div class="github">
     <img (click)="onOpenExternalLink('https://github.com/Moritz344/GruvAnime')" width="40" height="40" src="github-logo.png"> 
   </div>
+  }
 
 
 

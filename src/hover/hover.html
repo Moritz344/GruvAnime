@@ -3,11 +3,13 @@
     <div class="container-items" >
     <h2>{{ data.title }}</h2>
     <p>{{ desc }}...</p>
-    <div class="genre-container" *ngIf="data.genres">
+    @if (data.genres) {
+    <div class="genre-container">
       @for (genre of data.genres; track $index) {
           <span class="genre">{{ genre.name }} </span>
       }
     </div>
+    }
     <br>
     <div class="details-button">
       <button (click)="onDetails()" >Details</button>
