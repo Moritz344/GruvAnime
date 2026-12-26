@@ -1,3 +1,4 @@
+
 .container{
   margin-top: 80px;
   margin-left: 10px;
@@ -11,69 +12,18 @@
 }
 
 
-.search-button{
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  justify-items: center;
-  width: 100vw;
-  margin-top: 90px;
-  margin-bottom: 30px;
-}
-
-.search-button-mobile{
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  justify-items: center;
-  width: 100vw;
-  margin-top: 30px;
-  margin-bottom: -70px;
-}
-
-.search-button-mobile button{
-  width: 300px;
-  background: var(--gray8);
-  border-radius: 5px;
-  z-index: 0;
-  height: 42px;
-  border: none;
-  margin-right: 0px;
-}
-
-.search-button-mobile button:hover{
+.advanced-search-button {
+  position: absolute;
+  right: 40px;
+  top: 140px;
   background-color: var(--gray7);
-}
-
-.search-button button{
-  width: 300px;
-  background: var(--gray8);
-  border-radius: 5px;
-  z-index: 0;
-  height: 42px;
+  border-radius: 8px;
+  z-index: 1001;
+  padding: 10px;
+  color: var(--text);
   border: none;
-  margin-right: 0px;
 }
 
-.search-button button:hover{
-  background-color: var(--gray7);
-}
-
-.search-button span{
-  color: white;
-  font-size: 20px;
-  float: right;
-  margin-left: -90px;
-  margin-right: 100px;
-}
-
-.search-button-mobile span{
-  color: white;
-  font-size: 20px;
-  float: right;
-  margin-left: -90px;
-  margin-right: 100px;
-}
 
 .container-top-items-mobile{
   display: flex;
@@ -171,22 +121,22 @@ input {
   gap: 10px;
   justify-content: center;
   margin: 0px 10px;
-  margin-top: 100px;
+  margin-top: 50px;
   margin-bottom: 10px;
 }
 
 
-.filter-container{
-  display: flex;
+
+.filter-container {
   position: absolute;
-  flex-direction: row;
-  justify-content: left;
-  gap: 10px;
+  display: flex;
   z-index: 1000;
+  flex-direction: row;
   flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
   margin-top: 10px;
   margin-left: 20px;
-  margin-bottom: 40px;
 }
 
 
