@@ -78,23 +78,6 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
 }
 
-.anime-score {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  border-radius: 10px;
-  color: var(--yellow);
-  background-color: var(--gray10);
-  padding: 4px 8px;
-  font-size: 0.8rem;
-}
-
-.anime-score img {
-  margin-right: 5px;
-}
-
 @media (max-width: 600px) {
   .anime-card:hover {
     transform: translateY(-3px) scale(1.015);

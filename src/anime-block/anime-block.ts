@@ -17,7 +17,7 @@ export class AnimeBlock implements OnInit, OnChanges {
   isMobile: boolean = false;
   title: string = "";
 
-  constructor(private cdr: ChangeDetectorRef, private router: Router, private detector: DeviceDetectorService) {
+  constructor(private router: Router, private detector: DeviceDetectorService) {
     this.isMobile = this.detector.isMobile();
   }
 
