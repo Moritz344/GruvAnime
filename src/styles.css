@@ -67,16 +67,6 @@
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-.badge {
-  border-radius: 5px;
-  padding: 5px;
-  color: white;
-  background-color: var(--blue);
-  transition: 0.3s ease;
-  text-align: center;
-  width: auto;
-  height: 20px;
-}
 
 .details-button button {
   border: none;
