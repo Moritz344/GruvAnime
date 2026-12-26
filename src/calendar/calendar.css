@@ -73,15 +73,15 @@ button {
 }
 
 .day-active {
-  color: var(--aqua);
-  border: 1px solid white;
+  background-color: var(--gray8);
+  color: var(--yellow);
+  border: none;
   font-size: 20px;
-  background-color: rgba(1,1,1,0.5);
   border-radius: 10px;
 }
 
 .day:hover{
-  background-color: var(--gray9);
+  background-color: var(--gray8);
 }
 
 .load-more{
@@ -108,7 +108,7 @@ button {
 
 .day{
   color: var(--gray3);
-  border: 1px solid white;
+  border: none;
   font-size: 20px;
   background-color: var(--gray10);
   border-radius: 10px;
