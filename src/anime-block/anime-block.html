@@ -4,7 +4,13 @@
         <div class="anime-items">
             <a [routerLink]="isAnime ? '/anime/' + data.mal_id : '/manga/' + data.mal_id"  >
               @if (data.images) {
-              <img draggable="false" loading="lazy" decoding="async" class="anime-img" [src]="data.images.jpg.image_url" [alt]="title">
+              <img
+              draggable="false"
+              loading="lazy"
+              decoding="async"
+              class="anime-img"
+              [src]="data.images.jpg.image_url"
+              [alt]="title">
             }
             </a>
               <div class="anime-title">
