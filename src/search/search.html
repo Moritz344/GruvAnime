@@ -31,13 +31,7 @@
       <app-dropdown header="Genres"  [multipleSelectable]="true" [data]="genres" (reset)="onReset($event)" [(model)]="searchFilter.genres" (dropdownSelected)="onFilter($event)"></app-dropdown>
       <app-dropdown header="Excluded Genres" [multipleSelectable]="true" (reset)="onReset($event)" [data]="excluded_genres" [(model)]="searchFilter.genres_exclude" (dropdownSelected)="onFilter($event)"></app-dropdown>
 
-
     </div>
-        <div [ngClass]="{ 'search-button': !isMobile, 'search-button-mobile': isMobile }">
-          <button (click)="search()">
-            <img src="search.svg" alt="" aria-hidden="true"><span>Search</span>
-          </button>
-        </div>
 
     @if (searchResult && searchResult.length > 0 && !searching ) {
     <div [ngClass]="{

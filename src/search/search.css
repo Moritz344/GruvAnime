@@ -162,7 +162,7 @@ input {
   gap: 10px;
   justify-content: center;
   margin: 20px;
-  margin-top: 0px;
+  margin-top: 100px;
 }
 
 .search-container-mobile{
@@ -177,15 +177,18 @@ input {
 
 
 .filter-container{
-  position: absolute;
   display: flex;
+  position: absolute;
   flex-direction: row;
-  gap: 9px;
-  margin-left: 20px;
+  justify-content: left;
+  gap: 10px;
   z-index: 1000;
   flex-wrap: wrap;
   margin-top: 10px;
+  margin-left: 20px;
+  margin-bottom: 40px;
 }
+
 
 .filter-container-mobile{
   display: grid;
