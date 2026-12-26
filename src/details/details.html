@@ -7,6 +7,24 @@
           <div [ngClass]="{ 'title-container': !isMobile, 'title-container-mobile': isMobile }">
             <h1 class="title">{{ data.title_english }} </h1>
             <h2 >{{ data.title_japanese }}</h2>
+          <div class="stat">
+            <div class="stat-item">
+              <img src="score.png" width="20">
+              <span>
+              {{ data.score }}
+              </span>
+            </div>
+            <div class="stat-item">
+              <img src="arrow_up.svg" width="27">
+              <span>
+              {{ data.popularity }}</span>
+            </div>
+            <div class="stat-item">
+              <img src="user.svg" width="25">
+              <span>
+              {{ data.members }}</span>
+            </div>
+          </div>
           </div>
           <div [ngClass]="{ 'row-1': !isMobile, 'row-1-mobile': isMobile }">
             @if (data.year) {
@@ -24,7 +42,18 @@
               Episodes: {{ data.episodes }}
             </span>
             }
+            @if (data.type) {
+            <span class="badge">
+              {{ data.type}}
+            </span>
+            }
+            @if (data.season) {
+            <span class="badge">
+              {{ data.season}}
+            </span>
+            }
             </div>
+
             @if (data.genres.length > 1) {
             <div [ngClass]="{ 'genre-container': !isMobile, 'genre-container-mobile': isMobile }">
               @for (genre of data.genres; track $index) {
@@ -33,7 +62,7 @@
             </div>
           }
         </div>
-        <img draggable="false" [src]="data.images.jpg.large_image_url" [alt]="data.title_english || data.title">
+        <img draggable="false" class="cover-image"  [src]="data.images.jpg.large_image_url" [alt]="data.title_english || data.title">
       </div>
     </div>
       @if (data.synopsis) {
@@ -42,73 +71,7 @@
           <p>{{ data.synopsis }}</p>
         </div>
       }
-      <div [ngClass]="{ 'info-container': !isMobile, 'info-container-mobile': isMobile }">
-        <h1 class="info-title">Information</h1>
-        <table [ngClass]="{ 'info-table': !isMobile, 'info-table-mobile': isMobile }">
-          @if (data && data.type) {
-          <tr>
-            <td><span>Type</span></td>
-            <td><span style="float: right" >{{ data.type }}</span></td>
-          </tr>
-          }
-          @if (data && data.episodes) {
-          <tr>
-            <td><span>Episodes</span></td>
-            <td><span style="float: right" >{{ data.episodes }}</span></td>
-          </tr>
-          }
-          @if (data && data.status) {
-          <tr>
-            <td><span>Status</span></td>
-            <td><span style="float: right" >{{ data.status }}</span></td>
-          </tr>
-          }
-          @if (data && data.season) {
-          <tr>
-            <td><span>Season</span></td>
-            <td><span style="float: right" >{{ data.season }}</span></td>
-          </tr>
-          }
-          @if (data.studios && data.studios.length > 1) {
-          <tr>
-            <td><span>Studio</span></td>
-            <td><span style="float: right" >{{ data.studios[0]["name"] }}</span></td>
-          </tr>
-          }
-          @if (data.duration && data.duration != 'Unknown') {
-          <tr>
-            <td><span>Duration</span></td>
-            <td><span style="float: right" >{{ data.duration }}</span></td>
-          </tr>
-          }
-        </table>
-      </div>
 
-      @if (data.score || data.popularity || data.members) {
-      <div [ngClass]="{ 'stat-container': !isMobile, 'stat-container-mobile': isMobile }">
-        <h1 class="info-title">Statistics</h1>     
-        <table [ngClass]="{ 'stat-table': !isMobile, 'stat-table-mobile': isMobile }">
-          @if (data.score) {
-          <tr>
-            <td><img src="score.png" class="score-img" width="20" height="20" alt="" aria-hidden="true"><span>Score</span></td>
-            <td><span style="float: right">{{ data.score }}</span></td>
-          </tr>
-          }
-          @if (data.popularity) {
-          <tr>
-            <td><img src="arrow_up.svg" class="pop-img" width="30" height="30" alt="" aria-hidden="true"><span>Popularity</span></td>
-            <td><span style="float: right" >{{ data.popularity  }}</span></td>
-          </tr>
-          }
-          @if (data.members) {
-          <tr>
-            <td><img src="user.svg" class="members-img" width="30" height="30" alt="" aria-hidden="true"><span>Members</span></td>
-            <td><span style="float: right">{{ data.members }}</span></td>
-          </tr>
-          }
-        </table>
-      </div>
-      }
 
 
       @if (animeCharData && animeCharData.length > 0) {
