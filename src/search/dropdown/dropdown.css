@@ -15,7 +15,7 @@
   bottom: 0;
   width: 100vw;
   height: 100vw;
-  z-index: 100;
+  z-index: 20;
 }
 
 .container-mobile {
@@ -36,9 +36,6 @@ button {
   z-index: 100;
 }
 
-::-webkit-scrollbar {
-  display: none;
-}
 
 .layout {
   display: flex;
@@ -62,16 +59,13 @@ span {
   border: none;
 }
 
-.reset:hover {
-  background-color: rgba(1, 1, 1, 0.5);
-}
-
 .expand-data {
   display: inline-flex;
   flex-direction: column;
-  width: auto;
-  max-height: 200px;
-  overflow-y: scroll;
+  width: 200px;
+  height: 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .expand-data button:hover {

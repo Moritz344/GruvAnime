@@ -5,8 +5,6 @@ import {
   EventEmitter,
   OnInit,
   OnChanges,
-  SimpleChange,
-  ChangeDetectorRef,
 } from '@angular/core';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { CommonModule } from '@angular/common';
