@@ -1,4 +1,3 @@
-<div (mouseenter)="onLeaveHoverElement()" class="screen"></div>
 <div class="container" (click)="onLeaveHoverElement()" (mouseenter)="onLeaveHoverElement()">
   <div class="home-container">
     @if (!isMobile) {
@@ -63,4 +62,8 @@
     <a (click)="onSearch()">Search</a>
     <a (click)="onCalendar()">Calendar</a>
   </div>
+}
+
+@if (onAnimeHover || onMangaHover) {
+  <div (mouseenter)="onLeaveHoverElement()" class="screen"></div>
 }
