@@ -35,7 +35,6 @@ export class Dropdown implements OnInit, OnChanges {
   expand: boolean = false;
 
   constructor(
-    private cdr: ChangeDetectorRef,
     private device: DeviceDetectorService,
   ) {
     this.isMobile = this.device.isMobile();
@@ -55,9 +54,6 @@ export class Dropdown implements OnInit, OnChanges {
     }
   }
 
-  onCloseDropdown() {
-    this.expand = false;
-  }
 
   initDefault() {
     this.selectedNormal = this.default;

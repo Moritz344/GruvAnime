@@ -19,6 +19,7 @@
       }
   </div>
   @if (expand) {
+  <div class="screen" (click)="this.expand = false"></div>
     <div class="expand-data">
       @for (d of data; track $index) {
         <button (click)="setSelected(d)">{{ d.name }}</button> <br>
