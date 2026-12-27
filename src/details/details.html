@@ -8,22 +8,28 @@
             <h1 class="title">{{ data.title_english }} </h1>
             <h2 >{{ data.title_japanese }}</h2>
           <div class="stat">
-            <div class="stat-item">
-              <img src="score.png" width="20">
-              <span>
-              {{ data.score }}
-              </span>
-            </div>
-            <div class="stat-item">
-              <img src="arrow_up.svg" width="27">
-              <span>
-              {{ data.popularity }}</span>
-            </div>
-            <div class="stat-item">
-              <img src="user.svg" width="25">
-              <span>
-              {{ data.members }}</span>
-            </div>
+            @if (data.score) {
+              <div class="stat-item">
+                <img src="score.png" width="20">
+                <span>
+                {{ data.score }}
+                </span>
+              </div>
+            }
+            @if (data.popularity) {
+              <div class="stat-item">
+                <img src="arrow_up.svg" width="27">
+                <span>
+                {{ data.popularity }}</span>
+              </div>
+            }
+            @if (data.members) {
+              <div class="stat-item">
+                <img src="user.svg" width="25">
+                <span>
+                {{ data.members }}</span>
+              </div>
+            }
           </div>
           </div>
           <div [ngClass]="{ 'row-1': !isMobile, 'row-1-mobile': isMobile }">
