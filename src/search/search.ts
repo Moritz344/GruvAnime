@@ -7,7 +7,7 @@ import { Dropdown } from './dropdown/dropdown';
 import { Topbar } from '../topbar/topbar';
 import { AnimeBlock } from '../anime-block/anime-block';
 import { Subject, debounceTime } from 'rxjs';
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { DeviceService } from '../services/device';
 
 @Component({
   selector: 'app-search',
@@ -279,9 +279,9 @@ export class Search implements OnInit, AfterContentInit {
     private router: Router,
     private api: Request,
     private cdr: ChangeDetectorRef,
-    private deviceService: DeviceDetectorService,
+    private deviceService: DeviceService,
   ) {
-    this.isMobile = this.deviceService.isMobile();
+    this.isMobile = this.deviceService.isMobile;
     this.searchSubject.pipe(debounceTime(this.searchCooldown)).subscribe(() => {
       this.performSearch();
     });
@@ -518,21 +518,40 @@ export class Search implements OnInit, AfterContentInit {
     this.searching = true;
     this.searchResult = [];
     if (this.currentType == 'anime') {
-      this.api.searchAnime(this.searchFilter, this.searchLimit).subscribe((response: any) => {
-        this.searchResult = response.data;
-        this.searching = false;
-        this.paginationData = response.pagination;
-        this.checkPage();
-        this.cdr.detectChanges();
+      this.api.searchAnime(this.searchFilter, this.searchLimit).subscribe({
+        next: (response: any) => {
+          this.searchResult = response.data;
+          this.searching = false;
+          this.paginationData = response.pagination;
+          this.checkPage();
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error(err);
+          this.searchResult = [];
+          this.searching = false;
+          this.cdr.detectChanges();
+        },
       });
     } else if (this.currentType == 'manga') {
-      this.api.searchManga(this.searchFilter, this.searchLimit).subscribe((response: any) => {
-        this.searchResult = response.data;
-        this.searching = false;
-        this.paginationData = response.pagination;
-        this.checkPage();
-        this.cdr.detectChanges();
+      this.api.searchManga(this.searchFilter, this.searchLimit).subscribe({
+        next: (response: any) => {
+          this.searchResult = response.data;
+          this.searching = false;
+          this.paginationData = response.pagination;
+          this.checkPage();
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error(err);
+          this.searchResult = [];
+          this.searching = false;
+          this.cdr.detectChanges();
+        },
       });
+    } else {
+      this.searching = false;
+      this.searchResult = [];
     }
   }
 

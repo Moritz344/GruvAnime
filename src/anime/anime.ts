@@ -1,43 +1,41 @@
-import { Component, OnInit, AfterContentInit, ChangeDetectorRef, ChangeDetectionStrategy, Input } from '@angular/core';
-import { ActivatedRoute, RouterModule, Router } from '@angular/router';
+import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AnimeBlock } from '../anime-block/anime-block';
 import { Request } from '../services/request';
 import { Topbar } from '../topbar/topbar';
 import { CommonModule } from '@angular/common';
-import { DeviceDetectorService } from 'ngx-device-detector';
-
+import { DeviceService } from '../services/device';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-anime',
   imports: [AnimeBlock, Topbar, CommonModule],
   templateUrl: './anime.html',
   styleUrl: './anime.css',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Anime implements OnInit, AfterContentInit {
-
+export class Anime implements OnInit {
   isAnime: boolean = false;
   data: any;
-  currentPath: string = "";
+  currentPath: string = '';
   paginationData: any;
   currentPage: number = 1;
   loading: boolean = true;
   isMobile: boolean = false;
 
-
-  constructor(private route: ActivatedRoute, private api: Request, private cdr: ChangeDetectorRef, private deviceService: DeviceDetectorService) {
-    this.isMobile = this.deviceService.isMobile();
-    this.initRoutes();
+  constructor(
+    private route: ActivatedRoute,
+    private api: Request,
+    private cdr: ChangeDetectorRef,
+    private deviceService: DeviceService,
+  ) {
+    this.isMobile = this.deviceService.isMobile;
   }
 
   onNextPage() {
-    if (this.paginationData.last_visible_page > this.currentPage) {
+    if (this.paginationData?.last_visible_page > this.currentPage) {
       this.currentPage += 1;
-      if (this.isAnime) {
-        this.initAnimeData();
-      } else {
-        this.initMangaData();
-      }
+      this.loadPage();
     }
     this.cdr.detectChanges();
   }
@@ -45,102 +43,62 @@ export class Anime implements OnInit, AfterContentInit {
   onPreviousPage() {
     if (this.currentPage > 1) {
       this.currentPage -= 1;
-      if (this.isAnime) {
-        this.initAnimeData();
-      } else {
-        this.initMangaData();
-      }
+      this.loadPage();
     }
+    this.cdr.detectChanges();
   }
 
-  initData() {
-    this.route.url.subscribe(segments => {
-      const path = segments.map(s => s.path).join('/');
-      if (path.split("/")[0] == "anime") {
-        this.isAnime = true;
-      } else if (path.split("")[0] == "manga") {
-        this.isAnime = false;
-      }
-    });
-
+  private loadPage() {
     if (this.isAnime) {
       this.initAnimeData();
     } else {
       this.initMangaData();
     }
   }
-  initMangaData() {
+
+  private loadData(request$: Observable<any>) {
     this.loading = true;
-    if (this.currentPath == "trending") {
-      this.api.getTopManga("21", "manga", "bypopularity", this.currentPage).subscribe((response: any) => {
+    request$.subscribe({
+      next: (response: any) => {
         this.data = response.data;
-        this.loading = false;
         this.paginationData = response.pagination;
+        this.loading = false;
         this.cdr.detectChanges();
-      })
+      },
+      error: (err) => {
+        console.error(err);
+        this.data = [];
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
 
-    } else if (this.currentPath == "upcoming") {
-      this.api.getUpcomingManga("21", this.currentPage).subscribe((response: any) => {
-        this.data = response.data;
-        this.loading = false;
-        this.paginationData = response.pagination;
-        this.cdr.detectChanges();
-      });
-
-    } else if (this.currentPath == "complete") {
-      this.api.getCompleteManga("21", this.currentPage).subscribe((response: any) => {
-        this.data = response.data;
-        this.loading = false;
-        this.paginationData = response.pagination;
-        this.cdr.detectChanges();
-      });
+  initMangaData() {
+    if (this.currentPath === 'trending') {
+      this.loadData(this.api.getTopManga('21', 'manga', 'bypopularity', this.currentPage));
+    } else if (this.currentPath === 'upcoming') {
+      this.loadData(this.api.getUpcomingManga('21', this.currentPage));
+    } else if (this.currentPath === 'complete') {
+      this.loadData(this.api.getCompleteManga('21', this.currentPage));
     }
   }
 
   initAnimeData() {
-    this.loading = true;
-    if (this.currentPath == "trending") {
-      this.api.getTopAnime("", "bypopularity", "21", this.currentPage).subscribe((response: any) => {
-        this.data = response.data;
-        this.loading = false;
-        this.paginationData = response.pagination;
-        this.cdr.detectChanges();
-      })
-
-    } else if (this.currentPath == "airing") {
-      this.api.getAiringAnime("21", this.currentPage).subscribe((response: any) => {
-        this.data = response.data;
-        this.loading = false;
-        this.paginationData = response.pagination;
-        this.cdr.detectChanges();
-      });
-
-    } else if (this.currentPath == "upcoming") {
-      this.api.getUpcomingAnime("21", this.currentPage).subscribe((response: any) => {
-        this.data = response.data;
-        this.loading = false;
-        this.paginationData = response.pagination;
-        this.cdr.detectChanges();
-      });
+    if (this.currentPath === 'trending') {
+      this.loadData(this.api.getTopAnime('', 'bypopularity', '21', this.currentPage));
+    } else if (this.currentPath === 'airing') {
+      this.loadData(this.api.getAiringAnime('21', this.currentPage));
+    } else if (this.currentPath === 'upcoming') {
+      this.loadData(this.api.getUpcomingAnime('21', this.currentPage));
     }
   }
 
-
-  initRoutes() {
-    this.route.url.subscribe(segments => {
-      const path = segments.map(s => s.path).join('/');
-      let splittedPath = path.split("/");
-      this.currentPath = splittedPath[1];
-
-    });
-  }
-
-
   ngOnInit() {
+    const path = this.route.snapshot.url.map((segment) => segment.path).join('/');
+    const [section, currentPath] = path.split('/');
+    this.isAnime = section === 'anime';
+    this.currentPath = currentPath ?? '';
+    this.loadPage();
   }
-
-  ngAfterContentInit() {
-    this.initData();
-  }
-
 }

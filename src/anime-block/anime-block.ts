@@ -1,7 +1,7 @@
 import { Component, Input, inject, Output, EventEmitter, OnInit, OnChanges, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { DeviceService } from '../services/device';
 
 @Component({
   selector: 'app-anime-block',
@@ -17,8 +17,8 @@ export class AnimeBlock implements OnInit, OnChanges {
   isMobile: boolean = false;
   title: string = "";
 
-  constructor(private router: Router, private detector: DeviceDetectorService) {
-    this.isMobile = this.detector.isMobile();
+  constructor(private router: Router, private detector: DeviceService) {
+    this.isMobile = this.detector.isMobile;
   }
 
   ngOnInit() {

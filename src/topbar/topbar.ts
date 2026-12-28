@@ -2,7 +2,7 @@ import { Component, OnInit, inject, ChangeDetectorRef, signal } from '@angular/c
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { DeviceService } from '../services/device';
 import { Request } from '../services/request';
 import { filter } from 'rxjs/operators';
 
@@ -84,9 +84,9 @@ export class Topbar implements OnInit {
 
   constructor(
     private router: Router,
-    private deviceService: DeviceDetectorService,
+    private deviceService: DeviceService,
   ) {
-    this.isMobile = this.deviceService.isMobile();
+    this.isMobile = this.deviceService.isMobile;
   }
 
   ngOnInit() {
@@ -105,12 +105,7 @@ export class Topbar implements OnInit {
   }
 
   onOpenExternalLink(url: string) {
-    const electron = (window as any).electronAPI;
-    if (electron) {
-      this.request.onOpenExternal(url);
-    } else {
-      window.open(url, '_blank');
-    }
+    this.request.onOpenExternal(url);
   }
 
   onSearch() {

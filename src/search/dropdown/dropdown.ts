@@ -6,7 +6,7 @@ import {
   OnInit,
   OnChanges,
 } from '@angular/core';
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { DeviceService } from '../../services/device';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -33,9 +33,9 @@ export class Dropdown implements OnInit, OnChanges {
   expand: boolean = false;
 
   constructor(
-    private device: DeviceDetectorService,
+    private device: DeviceService,
   ) {
-    this.isMobile = this.device.isMobile();
+    this.isMobile = this.device.isMobile;
   }
 
   onReset(type: any) {

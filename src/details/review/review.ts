@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { DeviceDetectorService } from 'ngx-device-detector';
+import { DeviceService } from '../../services/device';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -16,8 +16,8 @@ export class Review implements OnInit {
   currentSelectedReview: any;
   isMobile: boolean = false;
 
-  constructor(private device: DeviceDetectorService) {
-    this.isMobile = this.device.isMobile();
+  constructor(private device: DeviceService) {
+    this.isMobile = this.device.isMobile;
   }
 
   ngOnInit(): void {

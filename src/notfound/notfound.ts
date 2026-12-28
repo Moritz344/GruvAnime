@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, RESPONSE_INIT, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -9,5 +9,11 @@ import { RouterModule } from '@angular/router';
   styleUrl: './notfound.css',
 })
 export class NotFound {
+  private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
 
+  constructor() {
+    if (this.responseInit) {
+      this.responseInit.status = 404;
+    }
+  }
 }

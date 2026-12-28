@@ -6,19 +6,18 @@ import {
   ElementRef,
   OnDestroy,
   HostListener,
+  afterNextRender,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Topbar } from '../topbar/topbar';
 import { Request } from '../services/request';
 import { AnimeBlock } from '../anime-block/anime-block';
 import { Spotlight } from './spotlight/spotlight';
-import { Hover } from '../hover/hover';
-import { Toast } from '../toast/toast';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [Topbar, AnimeBlock, Spotlight, CommonModule, Hover, Toast],
+  imports: [Topbar, AnimeBlock, Spotlight, CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -57,7 +56,9 @@ export class Home implements OnInit, OnDestroy {
     private api: Request,
     private cdr: ChangeDetectorRef,
     private router: Router,
-  ) {}
+  ) {
+    afterNextRender(() => this.autoPage(8));
+  }
 
   ngOnDestroy() {
     clearInterval(this.autoPageInterval);
@@ -65,7 +66,9 @@ export class Home implements OnInit, OnDestroy {
 
   onRemoveToast() {
     this.showToast = false;
-    sessionStorage.setItem('toast-shown', 'true');
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('toast-shown', 'true');
+    }
   }
 
   initTopAnimeData() {
@@ -75,7 +78,7 @@ export class Home implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.log(err);
+        console.error(err);
       },
     });
   }
@@ -112,7 +115,7 @@ export class Home implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.log(err);
+        console.error(err);
       },
     });
   }
@@ -128,7 +131,8 @@ export class Home implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.log(err);
+        console.error(err);
+        this.loadingMangaRec = false;
       },
     });
   }
@@ -144,7 +148,8 @@ export class Home implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.log(err);
+        console.error(err);
+        this.loadingAnimeRec = false;
       },
     });
   }
@@ -157,7 +162,7 @@ export class Home implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.log(err);
+        console.error(err);
       },
     });
   }
@@ -196,22 +201,11 @@ export class Home implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.autoPage(8);
-    setTimeout(() => {
-      this.initTopAnimeData();
-    }, 500);
-    setTimeout(() => {
-      this.initAnimeRec();
-    }, 3000);
-    setTimeout(() => {
-      this.initSpotlightData();
-    }, 500);
-    setTimeout(() => {
-      this.initTopMangaData();
-    }, 500);
-    setTimeout(() => {
-      this.initMangaRec();
-    }, 3000);
+    this.initTopAnimeData();
+    this.initTopMangaData();
+    this.initSpotlightData();
+    this.initAnimeRec();
+    this.initMangaRec();
   }
 
 

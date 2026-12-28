@@ -1,6 +1,22 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
-import { Observable, shareReplay } from 'rxjs';
+import { Injectable, PendingTasks, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, defer, finalize, firstValueFrom, from, shareReplay, timeout } from 'rxjs';
+
+const REQUEST_SPACING_MS = 300;
+let requestQueue: Promise<void> = Promise.resolve();
+let lastRequestStartedAt = 0;
+
+function waitForRequestSlot(): Promise<void> {
+  const slot = requestQueue.then(async () => {
+    const waitMs = Math.max(0, lastRequestStartedAt + REQUEST_SPACING_MS - Date.now());
+    if (waitMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+    }
+    lastRequestStartedAt = Date.now();
+  });
+  requestQueue = slot.catch(() => undefined);
+  return slot;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +32,22 @@ export class Request {
   private upcomingMangaCache$: Observable<any> | null = null;
   private spotlightCache$: Observable<any> | null = null;
 
+  private static readonly REQUEST_TIMEOUT_MS = 10000;
+  private readonly pendingTasks = inject(PendingTasks);
+
   constructor(private http: HttpClient) {}
+
+  private get(url: string): Observable<any> {
+    return defer(() => {
+      const removePendingTask = this.pendingTasks.add();
+      return from(this.fetchWithRateLimit(url)).pipe(finalize(() => removePendingTask()));
+    });
+  }
+
+  private async fetchWithRateLimit(url: string): Promise<any> {
+    await waitForRequestSlot();
+    return firstValueFrom(this.http.get(url).pipe(timeout(Request.REQUEST_TIMEOUT_MS)));
+  }
 
   clearAllCaches() {
     this.topAnimeCache$ = null;
@@ -46,7 +77,7 @@ export class Request {
 
     const url = this.base_url + 'top/anime?' + params;
 
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getTopAnimeCached(type: string, filter: string, limit: string, page?: number): Observable<any> {
@@ -61,11 +92,17 @@ export class Request {
     params.append('page', page.toString());
     params.append('spoiler', 'false');
     const url = this.base_url + 'anime/' + anime_id + '/reviews?' + params.toString();
-    return this.http.get(url);
+    return this.get(url);
   }
 
   async onOpenExternal(url: string) {
-    return await (window as any).electronAPI.openExternal(url);
+    const electron = (globalThis as any).window?.electronAPI;
+    if (electron?.openExternal) {
+      return await electron.openExternal(url);
+    }
+    if (typeof window !== 'undefined') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
   }
 
   getSchedules(day: string, page: string) {
@@ -82,7 +119,7 @@ export class Request {
 
     const url = this.base_url + 'schedules?' + params;
 
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getTopManga(limit: string, type?: string, filter?: string, page?: number) {
@@ -103,7 +140,7 @@ export class Request {
 
     const url = this.base_url + 'top/manga?' + params;
 
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getTopMangaCached(limit: string, type?: string, filter?: string, page?: number): Observable<any> {
@@ -126,7 +163,7 @@ export class Request {
     params.append('status', 'upcoming');
 
     const url = this.base_url + 'manga?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getCompleteMangaCache(limit: string, page: number) {
@@ -146,7 +183,7 @@ export class Request {
     params.append('limit', limit);
 
     const url = this.base_url + 'manga?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getMangaRec() {
@@ -155,7 +192,7 @@ export class Request {
     params.append('limit', '14');
     params.append("sfw","true");
     const url = this.base_url + 'recommendations/manga?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getMangaRecCached(): Observable<any> {
@@ -171,7 +208,7 @@ export class Request {
     params.append('limit', '14');
     params.append("sfw","true");
     const url = this.base_url + 'recommendations/anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeRecCached(): Observable<any> {
@@ -185,7 +222,7 @@ export class Request {
     const params = new URLSearchParams();
     params.append('sfw', 'true');
     const url = this.base_url + 'random/anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeSpotlight() {
@@ -195,22 +232,22 @@ export class Request {
     params.append('order_by', 'popularity');
     params.append('limit', '10');
     const url = this.base_url + 'anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimePictures(id: string) {
     const url = this.base_url + 'anime/' + id + '/pictures';
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeRelations(id: string) {
     const url = this.base_url + 'anime/' + id + '/relations';
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getMangaRelations(id: string) {
     const url = this.base_url + 'manga/' + id + '/relations';
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeSpotlightCached(): Observable<any> {
@@ -287,7 +324,7 @@ export class Request {
     params.append('limit', limit);
     params.append('page', filter.page.toString());
     const url = this.base_url + 'manga?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   searchAnime(
@@ -357,7 +394,7 @@ export class Request {
     params.append('limit', limit);
     params.append('page', filter.page.toString());
     const url = this.base_url + 'anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getUpcomingAnime(limit: string, page: number) {
@@ -369,16 +406,16 @@ export class Request {
     params.append('limit', limit);
 
     const url = this.base_url + 'anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeById(id: number) {
     const url = this.base_url + 'anime/' + id;
-    return this.http.get(url);
+    return this.get(url);
   }
   getMangaById(id: number) {
     const url = this.base_url + 'manga/' + id;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAiringAnime(limit: string, page: number) {
@@ -391,11 +428,11 @@ export class Request {
     params.append('limit', limit);
 
     const url = this.base_url + 'anime?' + params;
-    return this.http.get(url);
+    return this.get(url);
   }
 
   getAnimeCharacter(id: number) {
     const url = this.base_url + 'anime/' + id + '/characters';
-    return this.http.get(url);
+    return this.get(url);
   }
 }
